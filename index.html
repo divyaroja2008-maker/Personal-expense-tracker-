@@ -10,47 +10,76 @@
 <body>
 
     <div class="container">
-        <h1>Personal Expense Tracker</h1>
-        <p>Manage your money smartly!</p>
 
-        <div class="summary">
-            <div class="card">
+        <header>
+            <h1>Personal Expense Tracker</h1>
+            <p>Manage your money smartly!</p>
+        </header>
+
+        <section class="summary">
+            <div class="card balance-card">
                 <h3>Total Balance</h3>
-                <h2 id="balance">₹0</h2>
+                <h2 id="balance">₹0.00</h2>
             </div>
 
-            <div class="card">
-                <h3>Income</h3>
-                <h2 id="income">₹0</h2>
+            <div class="card income-card">
+                <h3>Total Income</h3>
+                <h2 id="income">₹0.00</h2>
             </div>
 
-            <div class="card">
-                <h3>Expenses</h3>
-                <h2 id="expense">₹0</h2>
+            <div class="card expense-card">
+                <h3>Total Expenses</h3>
+                <h2 id="expense">₹0.00</h2>
             </div>
-        </div>
+        </section>
 
-        <form id="transaction-form">
+        <section class="form-section">
             <h2>Add Transaction</h2>
 
-            <input type="text" id="description"
-                placeholder="Transaction description" required>
+            <form id="transaction-form">
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Enter description"
+                    maxlength="60"
+                    required
+                >
 
-            <input type="number" id="amount"
-                placeholder="Amount" min="0.01" step="0.01" required>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
 
-            <select id="type">
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
-            </select>
+                <select id="type">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
 
-            <button type="submit">Add Transaction</button>
-        </form>
+                <button type="submit">+ Add Transaction</button>
+            </form>
+        </section>
 
-        <h2>Transaction History</h2>
-        <ul id="transaction-list"></ul>
+        <section class="history-section">
+            <h2>Transaction History</h2>
+            <ul id="transaction-list"></ul>
+
+            <p id="empty-message">
+                No transactions yet. Add your first transaction!
+            </p>
+        </section>
+
+        <footer>
+            <p>Personal Expense Tracker | Built with HTML, CSS & JavaScript</p>
+        </footer>
+
     </div>
 
     <script src="script.js"></script>
 </body>
 </html>
+
+
